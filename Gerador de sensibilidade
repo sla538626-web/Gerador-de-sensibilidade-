@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Gerador FF PRO</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: black;
+    font-family: Arial;
+    color: white;
+}
+
+.container {
+    background: #0a0a0a;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 25px cyan;
+    width: 300px;
+    text-align: center;
+}
+
+h1 {
+    color: cyan;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    background: #111;
+    border: none;
+    color: cyan;
+    border-radius: 8px;
+    text-align: center;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(45deg, cyan, blue);
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.resultado {
+    margin-top: 15px;
+    background: #111;
+    padding: 10px;
+    border-radius: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Gerador FF PRO</h1>
+
+    <input type="number" id="dpi" placeholder="DPI (350 - 1440)" min="350" max="1440">
+
+    <button onclick="gerar()">GERAR</button>
+
+    <div class="resultado" id="res">
+        Aguardando...
+    </div>
+</div>
+
+<script>
+function gerar() {
+    let dpi = parseInt(document.getElementById("dpi").value);
+
+    if (isNaN(dpi) || dpi < 350 || dpi > 1440) {
+        document.getElementById("res").innerHTML = "Digite um DPI válido (350 a 1440)";
+        return;
+    }
+
+    function rand(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    let geral;
+
+    // 🔥 LÓGICA POR DPI
+    if (dpi <= 570) {
+        geral = rand(175, 200); // DPI baixa
+    } 
+    else if (dpi <= 780) {
+        geral = rand(155, 180); // DPI média
+    } 
+    else if (dpi <= 1000) {
+        geral = rand(140, 155); // DPI alta
+    } 
+    else {
+        geral = rand(100, 140); // DPI muito alta
+    }
+
+    // Outras sensibilidades (pode ajustar depois se quiser)
+    let red = rand(100, 200);
+    let x2 = rand(90, 180);
+    let x4 = rand(80, 170);
+    let awm = rand(50, 150);
+    let free = rand(100, 200);
+
+    document.getElementById("res").innerHTML =
+        "🎯 Geral: " + geral + "<br>" +
+        "🔴 Red Dot: " + red + "<br>" +
+        "🔎 2x: " + x2 + "<br>" +
+        "🔭 4x: " + x4 + "<br>" +
+        "🎯 AWM: " + awm + "<br>" +
+        "👀 Olhadinha: " + free;
+}
+</script>
+
+</body>
+</html>
